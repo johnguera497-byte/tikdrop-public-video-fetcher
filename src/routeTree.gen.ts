@@ -10,33 +10,217 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LocaleRouteImport } from './routes/$locale'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as DmcaRouteImport } from './routes/dmca'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as TerminosRouteImport } from './routes/terminos'
+import { Route as LocaleBlogRouteImport } from './routes/$locale.blog'
+import { Route as LocaleDescargarAudioRouteImport } from './routes/$locale.descargar-audio'
+import { Route as LocaleHistoriasRouteImport } from './routes/$locale.historias'
+import { Route as LocalePerfilRouteImport } from './routes/$locale.perfil'
+import { Route as ApiDownloadRouteImport } from './routes/api/download'
+import { Route as ApiResolveRouteImport } from './routes/api/resolve'
+import { Route as ApiResolveProfileRouteImport } from './routes/api/resolve-profile'
+import { Route as ApiPublicHooksHealthcheckRouteImport } from './routes/api/public/hooks/healthcheck'
+import { Route as ApiWorkflowsWorkflowIdStepsRouteImport } from './routes/api/workflows/$workflowId/steps'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LocaleRoute = LocaleRouteImport.update({
+  id: '/$locale',
+  path: '/$locale',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DmcaRoute = DmcaRouteImport.update({
+  id: '/dmca',
+  path: '/dmca',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerminosRoute = TerminosRouteImport.update({
+  id: '/terminos',
+  path: '/terminos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocaleBlogRoute = LocaleBlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleDescargarAudioRoute = LocaleDescargarAudioRouteImport.update({
+  id: '/descargar-audio',
+  path: '/descargar-audio',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocaleHistoriasRoute = LocaleHistoriasRouteImport.update({
+  id: '/historias',
+  path: '/historias',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const LocalePerfilRoute = LocalePerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => LocaleRoute,
+} as any)
+const ApiDownloadRoute = ApiDownloadRouteImport.update({
+  id: '/api/download',
+  path: '/api/download',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiResolveRoute = ApiResolveRouteImport.update({
+  id: '/api/resolve',
+  path: '/api/resolve',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiResolveProfileRoute = ApiResolveProfileRouteImport.update({
+  id: '/api/resolve-profile',
+  path: '/api/resolve-profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicHooksHealthcheckRoute =
+  ApiPublicHooksHealthcheckRouteImport.update({
+    id: '/api/public/hooks/healthcheck',
+    path: '/api/public/hooks/healthcheck',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiWorkflowsWorkflowIdStepsRoute =
+  ApiWorkflowsWorkflowIdStepsRouteImport.update({
+    id: '/api/workflows/$workflowId/steps',
+    path: '/api/workflows/$workflowId/steps',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$locale': typeof LocaleRouteWithChildren
+  '/contacto': typeof ContactoRoute
+  '/dmca': typeof DmcaRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/terminos': typeof TerminosRoute
+  '/$locale/blog': typeof LocaleBlogRoute
+  '/$locale/descargar-audio': typeof LocaleDescargarAudioRoute
+  '/$locale/historias': typeof LocaleHistoriasRoute
+  '/$locale/perfil': typeof LocalePerfilRoute
+  '/api/download': typeof ApiDownloadRoute
+  '/api/resolve': typeof ApiResolveRoute
+  '/api/resolve-profile': typeof ApiResolveProfileRoute
+  '/api/public/hooks/healthcheck': typeof ApiPublicHooksHealthcheckRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$locale': typeof LocaleRouteWithChildren
+  '/contacto': typeof ContactoRoute
+  '/dmca': typeof DmcaRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/terminos': typeof TerminosRoute
+  '/$locale/blog': typeof LocaleBlogRoute
+  '/$locale/descargar-audio': typeof LocaleDescargarAudioRoute
+  '/$locale/historias': typeof LocaleHistoriasRoute
+  '/$locale/perfil': typeof LocalePerfilRoute
+  '/api/download': typeof ApiDownloadRoute
+  '/api/resolve': typeof ApiResolveRoute
+  '/api/resolve-profile': typeof ApiResolveProfileRoute
+  '/api/public/hooks/healthcheck': typeof ApiPublicHooksHealthcheckRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$locale': typeof LocaleRouteWithChildren
+  '/contacto': typeof ContactoRoute
+  '/dmca': typeof DmcaRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/terminos': typeof TerminosRoute
+  '/$locale/blog': typeof LocaleBlogRoute
+  '/$locale/descargar-audio': typeof LocaleDescargarAudioRoute
+  '/$locale/historias': typeof LocaleHistoriasRoute
+  '/$locale/perfil': typeof LocalePerfilRoute
+  '/api/download': typeof ApiDownloadRoute
+  '/api/resolve': typeof ApiResolveRoute
+  '/api/resolve-profile': typeof ApiResolveProfileRoute
+  '/api/public/hooks/healthcheck': typeof ApiPublicHooksHealthcheckRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/$locale'
+    | '/contacto'
+    | '/dmca'
+    | '/privacidad'
+    | '/terminos'
+    | '/$locale/blog'
+    | '/$locale/descargar-audio'
+    | '/$locale/historias'
+    | '/$locale/perfil'
+    | '/api/download'
+    | '/api/resolve'
+    | '/api/resolve-profile'
+    | '/api/public/hooks/healthcheck'
+    | '/api/workflows/$workflowId/steps'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/$locale'
+    | '/contacto'
+    | '/dmca'
+    | '/privacidad'
+    | '/terminos'
+    | '/$locale/blog'
+    | '/$locale/descargar-audio'
+    | '/$locale/historias'
+    | '/$locale/perfil'
+    | '/api/download'
+    | '/api/resolve'
+    | '/api/resolve-profile'
+    | '/api/public/hooks/healthcheck'
+    | '/api/workflows/$workflowId/steps'
+  id:
+    | '__root__'
+    | '/'
+    | '/$locale'
+    | '/contacto'
+    | '/dmca'
+    | '/privacidad'
+    | '/terminos'
+    | '/$locale/blog'
+    | '/$locale/descargar-audio'
+    | '/$locale/historias'
+    | '/$locale/perfil'
+    | '/api/download'
+    | '/api/resolve'
+    | '/api/resolve-profile'
+    | '/api/public/hooks/healthcheck'
+    | '/api/workflows/$workflowId/steps'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LocaleRoute: typeof LocaleRouteWithChildren
+  ContactoRoute: typeof ContactoRoute
+  DmcaRoute: typeof DmcaRoute
+  PrivacidadRoute: typeof PrivacidadRoute
+  TerminosRoute: typeof TerminosRoute
+  ApiDownloadRoute: typeof ApiDownloadRoute
+  ApiResolveRoute: typeof ApiResolveRoute
+  ApiResolveProfileRoute: typeof ApiResolveProfileRoute
+  ApiPublicHooksHealthcheckRoute: typeof ApiPublicHooksHealthcheckRoute
+  ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +232,136 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$locale': {
+      id: '/$locale'
+      path: '/$locale'
+      fullPath: '/$locale'
+      preLoaderRoute: typeof LocaleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dmca': {
+      id: '/dmca'
+      path: '/dmca'
+      fullPath: '/dmca'
+      preLoaderRoute: typeof DmcaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terminos': {
+      id: '/terminos'
+      path: '/terminos'
+      fullPath: '/terminos'
+      preLoaderRoute: typeof TerminosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$locale/blog': {
+      id: '/$locale/blog'
+      path: '/blog'
+      fullPath: '/$locale/blog'
+      preLoaderRoute: typeof LocaleBlogRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/descargar-audio': {
+      id: '/$locale/descargar-audio'
+      path: '/descargar-audio'
+      fullPath: '/$locale/descargar-audio'
+      preLoaderRoute: typeof LocaleDescargarAudioRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/historias': {
+      id: '/$locale/historias'
+      path: '/historias'
+      fullPath: '/$locale/historias'
+      preLoaderRoute: typeof LocaleHistoriasRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/$locale/perfil': {
+      id: '/$locale/perfil'
+      path: '/perfil'
+      fullPath: '/$locale/perfil'
+      preLoaderRoute: typeof LocalePerfilRouteImport
+      parentRoute: typeof LocaleRoute
+    }
+    '/api/download': {
+      id: '/api/download'
+      path: '/api/download'
+      fullPath: '/api/download'
+      preLoaderRoute: typeof ApiDownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/resolve': {
+      id: '/api/resolve'
+      path: '/api/resolve'
+      fullPath: '/api/resolve'
+      preLoaderRoute: typeof ApiResolveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/resolve-profile': {
+      id: '/api/resolve-profile'
+      path: '/api/resolve-profile'
+      fullPath: '/api/resolve-profile'
+      preLoaderRoute: typeof ApiResolveProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/hooks/healthcheck': {
+      id: '/api/public/hooks/healthcheck'
+      path: '/api/public/hooks/healthcheck'
+      fullPath: '/api/public/hooks/healthcheck'
+      preLoaderRoute: typeof ApiPublicHooksHealthcheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/workflows/$workflowId/steps': {
+      id: '/api/workflows/$workflowId/steps'
+      path: '/api/workflows/$workflowId/steps'
+      fullPath: '/api/workflows/$workflowId/steps'
+      preLoaderRoute: typeof ApiWorkflowsWorkflowIdStepsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface LocaleRouteChildren {
+  LocaleBlogRoute: typeof LocaleBlogRoute
+  LocaleDescargarAudioRoute: typeof LocaleDescargarAudioRoute
+  LocaleHistoriasRoute: typeof LocaleHistoriasRoute
+  LocalePerfilRoute: typeof LocalePerfilRoute
+}
+
+const LocaleRouteChildren: LocaleRouteChildren = {
+  LocaleBlogRoute: LocaleBlogRoute,
+  LocaleDescargarAudioRoute: LocaleDescargarAudioRoute,
+  LocaleHistoriasRoute: LocaleHistoriasRoute,
+  LocalePerfilRoute: LocalePerfilRoute,
+}
+
+const LocaleRouteWithChildren =
+  LocaleRoute._addFileChildren(LocaleRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LocaleRoute: LocaleRouteWithChildren,
+  ContactoRoute: ContactoRoute,
+  DmcaRoute: DmcaRoute,
+  PrivacidadRoute: PrivacidadRoute,
+  TerminosRoute: TerminosRoute,
+  ApiDownloadRoute: ApiDownloadRoute,
+  ApiResolveRoute: ApiResolveRoute,
+  ApiResolveProfileRoute: ApiResolveProfileRoute,
+  ApiPublicHooksHealthcheckRoute: ApiPublicHooksHealthcheckRoute,
+  ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
