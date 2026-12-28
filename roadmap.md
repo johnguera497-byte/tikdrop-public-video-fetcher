@@ -1,9 +1,9 @@
-# TikDrop — trabajo en curso
+# TikDrop — rediseño para revisión
 
-- [x] Base de datos y políticas de acceso.
-- [ ] Proveedores, caché, límites y API segura.
-- [ ] Descarga binaria protegida y comprobación programada.
-- [ ] Interfaz Liquid Glass, cuatro idiomas y páginas de contenido.
-- [ ] SEO, historial, cookies y accesibilidad.
-- [ ] Pruebas, typecheck, build y verificación en navegador.
-- [ ] README de despliegue y límites.
+- [ ] Aplicar la composición monocromática a inicio, herramientas y páginas existentes.
+- [ ] Mejorar vista previa y guardado en la misma página, con estados honestos.
+- [ ] Verificar escritorio, móvil, perfiles, errores y descarga del navegador.
+- [ ] Ejecutar pruebas y comprobación de tipos; dejar cambios sin publicar.
+
+## Pendientes anteriores, fuera de este rediseño
+- [ ] Validación exhaustiva original de seguridad/proveedores, documentación final y sitemap.
